@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form onsubmit="return false;">
+    <h2>Calculadora</h2>
+
+    <label for="num1">Primeiro número:</label>
+    <input type="text" id="num1">
+
+    <label for="num2">Segundo número:</label>
+    <input type="text" id="num2">
+
+    <div class="buttons">
+      <button type="button" onclick="calcular('+')">+</button>
+      <button type="button" onclick="calcular('-')">−</button>
+      <button type="button" onclick="calcular('*')">×</button>
+      <button type="button" onclick="calcular('/')">÷</button>
+    </div>
+
+    <label for="resultado">Resultado:</label>
+    <input type="text" id="resultado" readonly>
+  </form>
+
+  <script>
+    function calcular(op) {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      const resultadoCampo = document.getElementById("resultado");
+
+      if (isNaN(n1) || isNaN(n2)) {
+        resultadoCampo.value = "Insira números válidos!";
+        return;
+      }
+
+      let resultado;
+      switch (op) {
+        case '+':
+          resultado = n1 + n2;
+          break;
+        case '-':
+          resultado = n1 - n2;
+          break;
+        case '*':
+          resultado = n1 * n2;
+          break;
+        case '/':
+          if (n2 === 0) {
+            resultadoCampo.value = "Erro: divisão por 0";
+            return;
+          }
+          resultado = n1 / n2;
+          break;
+      }
+
+      resultadoCampo.value = Number.isInteger(resultado) ? resultado : resultado.toFixed(2);
+    }
+  </script>
+</body>
+</html>
